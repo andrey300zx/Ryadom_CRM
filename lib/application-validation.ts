@@ -63,4 +63,5 @@ export type FormState = {
   errors?: Partial<Record<FormField, string[]>>;
   message?: string;
   success?: boolean;
+  offerArchive?: boolean;
 };

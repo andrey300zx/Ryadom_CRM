@@ -4,7 +4,7 @@ import { prisma } from "../../../lib/prisma";
 import { StatusBadge } from "../../../components/status-badge";
 import { StatusForm } from "../../../components/status-form";
 import { DeleteForm } from "../../../components/delete-form";
-import { changeApplicationStatus, deleteApplication } from "../actions";
+import { archiveApplication, changeApplicationStatus, deleteApplication } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +22,10 @@ export default async function ApplicationPage({
         <div>
           <p className="eyebrow">Карточка заявки</p>
           <h1>{application.districtOrSchool}</h1>
-          <div className="heading-status"><StatusBadge status={application.status} /></div>
+          <div className="heading-status">
+            <StatusBadge status={application.status} />
+            {application.archivedAt && <span className="archive-marker">В архиве</span>}
+          </div>
         </div>
         <Link href={`/applications/${id}/edit`} className="button secondary">Редактировать</Link>
       </div>
@@ -43,7 +46,12 @@ export default async function ApplicationPage({
         <section className="content-card status-card">
           <h2>Этап обработки</h2>
           <p className="muted small">Выберите актуальный этап работы с заявкой.</p>
-          <StatusForm status={application.status} action={changeApplicationStatus.bind(null, id)} />
+          <StatusForm
+            status={application.status}
+            archived={application.archivedAt !== null}
+            action={changeApplicationStatus.bind(null, id)}
+            archiveAction={archiveApplication.bind(null, id)}
+          />
         </section>
       </div>
       <DeleteForm action={deleteApplication.bind(null, id)} />

@@ -141,3 +141,25 @@ dd { margin: 0; font-weight: 550; overflow-wrap: anywhere; }
   .list-heading { padding: 17px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.archive-list { margin-top: 24px; }
+.archive-list .list-heading { background: #f7f9f7; }
+.archive-empty { padding: 28px 24px; }
+.heading-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.archive-marker { border-radius: 999px; padding: 5px 10px; color: var(--muted); border: 1px solid var(--border); font-size: 12px; font-weight: 650; }
+.archive-offer { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); margin-top: 20px; padding-top: 18px; }
+.archive-notice { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 16px; }
+.archive-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  padding: 26px;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 16px 60px #162d2840;
+}
+.archive-dialog::backdrop { background: #172c2580; }
+.archive-dialog > p { margin-top: 12px; }
+.archive-dialog-actions .button { white-space: normal; }

@@ -10,6 +10,7 @@ export const controlApplications = [
     contactMethod: "Telegram",
     status: ApplicationStatus.NEW,
     comment: "",
+    archivedAt: null,
   },
   {
     id: "ryadom-demo-02",
@@ -19,6 +20,7 @@ export const controlApplications = [
     contactMethod: "Телефон",
     status: ApplicationStatus.CLARIFYING,
     comment: "Уточняем удобный маршрут до секции.",
+    archivedAt: null,
   },
   {
     id: "ryadom-demo-03",
@@ -28,5 +30,6 @@ export const controlApplications = [
     contactMethod: "WhatsApp",
     status: ApplicationStatus.CLOSED,
     comment: "Родитель выбрал подходящий вариант; заявка закрыта.",
+    archivedAt: null,
   },
 ] satisfies Prisma.ApplicationCreateManyInput[];

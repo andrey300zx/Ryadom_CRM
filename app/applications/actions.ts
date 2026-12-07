@@ -73,13 +73,42 @@ export async function changeApplicationStatus(
     return { errors: z.flattenError(parsed.error).fieldErrors };
   }
 
+  let offerArchive: boolean;
   try {
-    await prisma.application.update({ where: { id }, data: parsed.data });
+    const updated = await prisma.application.update({
+      where: { id },
+      data: {
+        status: parsed.data.status,
+        // Возобновлённая заявка больше не является архивной.
+        ...(parsed.data.status !== "CLOSED" ? { archivedAt: null } : {}),
+      },
+      select: { status: true, archivedAt: true },
+    });
+    offerArchive = updated.status === "CLOSED" && updated.archivedAt === null;
   } catch (error) {
     return databaseError(error);
   }
   refreshApplication(id);
-  return { message: "Статус обновлён.", success: true };
+  return { message: "Статус обновлён.", success: true, offerArchive };
+}
+
+export async function archiveApplication(
+  id: string, _previous: FormState, _formData: FormData,
+): Promise<FormState> {
+  try {
+    // Условие проверяется самой БД при записи, а не только в интерфейсе.
+    const result = await prisma.application.updateMany({
+      where: { id, status: "CLOSED", archivedAt: null },
+      data: { archivedAt: new Date() },
+    });
+    if (result.count === 0) {
+      return { message: "В архив можно убрать только закрытую заявку, которая ещё не в архиве." };
+    }
+  } catch (error) {
+    return databaseError(error);
+  }
+  refreshApplication(id);
+  redirect("/");
 }
 
 export async function deleteApplication(
