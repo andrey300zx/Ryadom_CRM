@@ -16,6 +16,7 @@ async function main() {
       contactMethod: true,
       status: true,
       comment: true,
+      archivedAt: true,
     },
   });
   console.table(actual);

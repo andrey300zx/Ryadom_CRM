@@ -14,7 +14,8 @@
     "db:migrate": "prisma migrate deploy",
     "seed": "node --import tsx prisma/seed.ts",
     "reset": "node --import tsx prisma/seed.ts --reset",
-    "db:check": "node --import tsx prisma/check.ts"
+    "db:check": "node --import tsx prisma/check.ts",
+    "test": "node --import tsx --test tests/validation.test.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
